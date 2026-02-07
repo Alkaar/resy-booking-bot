@@ -32,7 +32,7 @@ class ResyBookingWorkflow(resyClient: ResyClient, resDetails: ReservationDetails
 
         maybeResyTokenResp match {
           case Failure(_) if millisToRetry > DateTime.now.getMillis - dateTimeStart =>
-            runnable(dateTimeStart, millisToRetry)
+            runnable(millisToRetry, dateTimeStart)
           case maybeResyToken => maybeResyToken
         }
       case error => error

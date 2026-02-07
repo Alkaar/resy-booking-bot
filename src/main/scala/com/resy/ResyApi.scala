@@ -88,7 +88,12 @@ object ResyApi extends Logging {
     logger.debug(s"URL Request: $url")
 
     ws.url(url)
-      .withHttpHeaders(createHeaders(resyKeys): _*)
+      .withHttpHeaders(
+        createHeaders(resyKeys) ++ Seq(
+          "Origin"  -> "https://widgets.resy.com",
+          "Referer" -> "https://widgets.resy.com/"
+        ): _*
+      )
       .get
       .map(_.body)(system.dispatcher)
   }
